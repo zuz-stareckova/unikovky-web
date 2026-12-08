@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interaktivní únikové hry do výuky i na doma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HORNÍ NAVIGACE -->
+  <nav class="top-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">🔐 Únikovky pro děti</a>
+      <div class="nav-links">
+        <a href="index.html#predmety">Předměty</a>
+        <a href="vyjmenovana-slova.html">Vyjmenovaná slova</a>
+        <a href="index.html#jak-to-funguje">Jak to funguje</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HLAVNÍ ÚVOD -->
+  <header class="hero">
+    <div class="container">
+      <span class="badge">1. stupeň ZŠ • Výuka hrou</span>
+      <h1>Interaktivní únikové hry a minihry</h1>
+      <p class="subtitle">
+        Procvičování učiva formou dobrodružných únikovek. Bez instalace a registrace žáků –
+        rovnou v prohlížeči na interaktivní tabuli, školních tabletech i doma.
+      </p>
+      <div class="hero-actions">
+        <a href="#predmety" class="btn btn-primary">Vybrat předmět ↓</a>
+        <a href="vyjmenovana-slova.html" class="btn btn-secondary">Vyjmenovaná slova (B, L, M) ➔</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. ÚROVEŇ: ROZCESTNÍK PŘEDMĚTŮ -->
+    <section id="predmety" class="section">
+      <div class="container">
+        <h2 class="section-title">Vyberte předmět</h2>
+        <p class="section-desc">
+          Klikněte na předmět a vyberte si konkrétní učivo, které chcete s dětmi procvičit.
+        </p>
+
+        <div class="games-grid">
+          <!-- ČESKÝ JAZYK -->
+          <a href="cesky-jazyk.html" class="subject-card active-subject">
+            <div class="subject-icon">📚</div>
+            <span class="status-pill status-ready">3 hry připraveny</span>
+            <h3>Český jazyk</h3>
+            <p>
+              Vyjmenovaná slova (B, L, M), pravopisné chytáky a čtení s porozuměním.
+            </p>
+            <span class="subject-link">Zobrazit témata v ČJ ➔</span>
+          </a>
+
+          <!-- MATEMATIKA -->
+          <div class="subject-card coming-soon">
+            <div class="subject-icon">🔢</div>
+            <span class="status-pill status-soon">Připravujeme</span>
+            <h3>Matematika</h3>
+            <p>
+              Malá a velká násobilka, slovní úlohy, zlomky a geometrické hádanky.
+            </p>
+            <span class="subject-link">Brzy doplníme</span>
+          </div>
+
+          <!-- PRVOUKA / PŘÍRODOVĚDA -->
+          <div class="subject-card coming-soon">
+            <div class="subject-icon">🌿</div>
+            <span class="status-pill status-soon">Připravujeme</span>
+            <h3>Prvouka a přírodověda</h3>
+            <p>
+              Příroda kolem nás, lidské tělo, vesmír a poznávání živočichů i rostlin.
+            </p>
+            <span class="subject-link">Brzy doplníme</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO KOHO TO JE -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Pro školní třídu i domácí procvičování</h2>
+        <div class="audience-grid">
+          <div class="audience-box">
+            <h3>👩‍🏫 Pro učitele 1. stupně</h3>
+            <p>
+              Využijete při opakování učiva, práci ve skupinách i na interaktivní tabuli.
+            </p>
+            <ul>
+              <li>• Balíček <strong>35 spuštění</strong> pro celou třídu na tabletech či PC</li>
+              <li>• Žáci se nikam neregistrují – jen zadají třídní kód</li>
+              <li>• Na konci hry přehled konkrétních chyb žáka</li>
+            </ul>
+          </div>
+
+          <div class="audience-box">
+            <h3>🏡 Pro rodiče a děti</h3>
+            <p>
+              Zábavné domácí procvičování místo klasických pracovních listů.
+            </p>
+            <ul>
+              <li>• Balíček <strong>5 spuštění</strong> pro opakované domácí hraní</li>
+              <li>• Okamžitá zpětná vazba s vysvětlením správného řešení</li>
+              <li>• Jednorázová platba bez předplatného</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Interaktivní únikové hry • Vytvořeno pro radost z učení</p>
+    </div>
+  </footer>
+</body>
+</html>
