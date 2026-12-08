@@ -1,234 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interaktivní únikové hry – Vyjmenovaná slova</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header class="hero">
-    <div class="container">
-      <span class="badge">Český jazyk • 3.–5. třída ZŠ</span>
-      <h1>Interaktivní únikové hry na vyjmenovaná slova</h1>
-      <p class="subtitle">
-        Zábavné online únikovky do školních lavic i pro domácí procvičování.
-        Bez instalace, bez registrace žáků – stačí otevřít v prohlížeči na počítači či tabletu.
-      </p>
-      <div class="hero-actions">
-        <a href="#hry" class="btn btn-primary">Vyzkoušet hry a dema ↓</a>
-        <a href="#jak-to-funguje" class="btn btn-secondary">Jak funguje přístup</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- KATALOG HER -->
-    <section id="hry" class="section">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interaktivní únikové hry – Vyjmenovaná slova</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
       <div class="container">
-        <h2 class="section-title">Vyberte si dobrodružství</h2>
-        <p class="section-desc">
-          Každá hra obsahuje 5 logických a pravopisných komnat. První komnatu si můžete vyzkoušet zdarma v demu.
+        <span class="badge">Český jazyk • 3.–5. třída ZŠ</span>
+        <h1>Interaktivní únikové hry na vyjmenovaná slova</h1>
+        <p class="subtitle">
+          Zábavné online únikovky do školních lavic i pro domácí procvičování.
+          Bez instalace, bez registrace žáků – stačí otevřít v prohlížeči na
+          počítači či tabletu.
         </p>
-
-        <div class="games-grid">
-          <!-- HRA 1: B -->
-          <article class="game-card">
-            <div class="game-letter">B</div>
-            <div class="game-tag">Vyjmenovaná slova po B</div>
-            <h3>Tajemství B-krystalu</h3>
-            <p>
-              Pět hradních komnat plných zrcadel, třídění příbuzných slov do truhliček,
-              bludiště, detektivních dopisů a hradní váhy moudrosti.
-            </p>
-            <ul class="game-features">
-              <li>✓ 5 rozmanitých miniher + finální trezor</li>
-              <li>✓ Okamžité vysvětlení každé chyby</li>
-              <li>✓ Vhodné na tablet, PC i interaktivní tabuli</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://zuz-stareckova.github.io/vyjmenovana_slova_b_nove/?demo=1" target="_blank" class="btn btn-demo">
-                🎮 Vyzkoušet demo zdarma
-              </a>
-              <a href="#objednavka" class="btn btn-buy" onclick="selectGame('Tajemství B-krystalu')">
-                🔑 Koupit přístup (od 49 Kč)
-              </a>
-            </div>
-          </article>
-
-          <!-- HRA 2: L -->
-          <article class="game-card">
-            <div class="game-letter">L</div>
-            <div class="game-tag">Vyjmenovaná slova po L</div>
-            <h3>Záhada starého mlýna</h3>
-            <p>
-              Pomozte mlynáři odemknout tajemství starého mlýna! Čeká vás cesta bludištěm
-              mezi pytli mouky, mlynářova účetní kniha i moučná váha.
-            </p>
-            <ul class="game-features">
-              <li>✓ 5 tematických stanovišť ve mlýně</li>
-              <li>✓ Procvičení chytáků (mlít/mlýn, líska/lyska)</li>
-              <li>✓ Závěrečný přehled chyb pro učitele i rodiče</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://zuz-stareckova.github.io/vyjmenovana-slova-l/?demo=1" target="_blank" class="btn btn-demo">
-                🎮 Vyzkoušet demo zdarma
-              </a>
-              <a href="#objednavka" class="btn btn-buy" onclick="selectGame('Záhada starého mlýna')">
-                🔑 Koupit přístup (od 49 Kč)
-              </a>
-            </div>
-          </article>
-
-          <!-- HRA 3: M -->
-          <article class="game-card">
-            <div class="game-letter">M</div>
-            <div class="game-tag">Vyjmenovaná slova po M</div>
-            <h3>Únikovka po M</h3>
-            <p>
-              Nová dobrodružná výprava za vyjmenovanými slovy po M (my, mýt, myslit, mýlit se,
-              hmyz, myš, hlemýžď a další) v pěti interaktivních úkolech.
-            </p>
-            <ul class="game-features">
-              <li>✓ 5 nových originálních úkolů</li>
-              <li>✓ Rozlišení mýt/mít, pýcha/píchat a dalších dvojic</li>
-              <li>✓ Připraveno pro výuku i domácí opakování</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://zuz-stareckova.github.io/unikova_hra_vyjmenovana_slova_m/?demo=1" target="_blank" class="btn btn-demo">
-                🎮 Vyzkoušet demo zdarma
-              </a>
-              <a href="#objednavka" class="btn btn-buy" onclick="selectGame('Únikovka po M')">
-                🔑 Koupit přístup (od 49 Kč)
-              </a>
-            </div>
-          </article>
+        <div class="hero-actions">
+          <a href="#hry" class="btn btn-primary">Vyzkoušet hry a dema ↓</a>
+          <a href="#jak-to-funguje" class="btn btn-secondary"
+            >Jak funguje přístup</a
+          >
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- PRO KOHO TO JE -->
-    <section class="section section-alt">
+    <main>
+      <!-- KATALOG HER -->
+      <section id="hry" class="section">
+        <div class="container">
+          <h2 class="section-title">Vyberte si dobrodružství</h2>
+          <p class="section-desc">
+            Každá hra obsahuje 5 logických a pravopisných komnat. První komnatu
+            si můžete vyzkoušet zdarma v demu.
+          </p>
+
+          <div class="games-grid">
+            <!-- HRA 1: B -->
+            <article class="game-card">
+              <div class="game-letter">B</div>
+              <div class="game-tag">Vyjmenovaná slova po B • 2 úrovně</div>
+              <h3>Tajemství B-krystalu</h3>
+              <p>
+                Pět hradních komnat plných zrcadel, třídění příbuzných slov do
+                truhliček, bludiště, detektivních dopisů a hradní váhy
+                moudrosti.
+              </p>
+              <ul class="game-features">
+                <li>
+                  ✓ <strong>2 úrovně v ceně:</strong> 3. třída (základní) + 4.
+                  třída (rozšířená)
+                </li>
+                <li>✓ 5 rozmanitých miniher + okamžité vysvětlení chyb</li>
+                <li>✓ Vhodné na tablet, PC i interaktivní tabuli</li>
+              </ul>
+              <div class="card-actions">
+                <div class="demo-split">
+                  <a
+                    href="https://zuz-stareckova.github.io/vyjmenovana_slova_b_nove/3trida.html?demo=1"
+                    target="_blank"
+                    class="btn btn-demo"
+                  >
+                    🟢 Demo 3. třída
+                  </a>
+                  <a
+                    href="https://zuz-stareckova.github.io/vyjmenovana_slova_b_nove/"
+                    target="_blank"
+                    class="btn btn-demo"
+                  >
+                    🔵 Demo 4. třída
+                  </a>
+                </div>
+                <a
+                  href="#objednavka"
+                  class="btn btn-buy"
+                  onclick="selectGame('Tajemství B-krystalu (3. + 4. třída)')"
+                >
+                  🔑 Koupit obě verze (od 49 Kč)
+                </a>
+              </div>
+            </article>
+
+            <!-- HRA 2: L -->
+            <article class="game-card">
+              <div class="game-letter">L</div>
+              <div class="game-tag">Vyjmenovaná slova po L</div>
+              <h3>Záhada starého mlýna</h3>
+              <p>
+                Pomozte mlynáři odemknout tajemství starého mlýna! Čeká vás
+                cesta bludištěm mezi pytli mouky, mlynářova účetní kniha i
+                moučná váha.
+              </p>
+              <ul class="game-features">
+                <li>✓ 5 tematických stanovišť ve mlýně</li>
+                <li>✓ Procvičení chytáků (mlít/mlýn, líska/lyska)</li>
+                <li>✓ Závěrečný přehled chyb pro učitele i rodiče</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  href="https://zuz-stareckova.github.io/vyjmenovana-slova-l/?demo=1"
+                  target="_blank"
+                  class="btn btn-demo"
+                >
+                  🎮 Vyzkoušet demo zdarma
+                </a>
+                <a
+                  href="#objednavka"
+                  class="btn btn-buy"
+                  onclick="selectGame('Záhada starého mlýna')"
+                >
+                  🔑 Koupit přístup (od 49 Kč)
+                </a>
+              </div>
+            </article>
+
+            <!-- HRA 3: M -->
+            <article class="game-card">
+              <div class="game-letter">M</div>
+              <div class="game-tag">Vyjmenovaná slova po M</div>
+              <h3>Únikovka po M</h3>
+              <p>
+                Nová dobrodružná výprava za vyjmenovanými slovy po M (my, mýt,
+                myslit, mýlit se, hmyz, myš, hlemýžď a další) v pěti
+                interaktivních úkolech.
+              </p>
+              <ul class="game-features">
+                <li>✓ 5 nových originálních úkolů</li>
+                <li>✓ Rozlišení mýt/mít, pýcha/píchat a dalších dvojic</li>
+                <li>✓ Připraveno pro výuku i domácí opakování</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  href="https://zuz-stareckova.github.io/unikova_hra_vyjmenovana_slova_m/?demo=1"
+                  target="_blank"
+                  class="btn btn-demo"
+                >
+                  🎮 Vyzkoušet demo zdarma
+                </a>
+                <a
+                  href="#objednavka"
+                  class="btn btn-buy"
+                  onclick="selectGame('Únikovka po M')"
+                >
+                  🔑 Koupit přístup (od 49 Kč)
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRO KOHO TO JE -->
+      <section class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">Pro školní třídu i domácí procvičování</h2>
+          <div class="audience-grid">
+            <div class="audience-box">
+              <h3>👩‍🏫 Pro učitele 1. stupně</h3>
+              <p>
+                Ideální zpestření hodiny českého jazyka nebo opakování před
+                písemkou. Žáci se nikam neregistrují – jen otevřou odkaz a
+                zadají třídní kód.
+              </p>
+              <ul>
+                <li>
+                  • Balíček <strong>35 spuštění</strong> vystačí pro celou třídu
+                  na tabletech či PC
+                </li>
+                <li>• Lze hrát i společně na interaktivní tabuli</li>
+                <li>• Na konci hry vidíte přehled konkrétních chyb žáka</li>
+                <li>• Možnost platby na fakturu pro školy</li>
+              </ul>
+            </div>
+
+            <div class="audience-box">
+              <h3>🏡 Pro rodiče a děti</h3>
+              <p>
+                Místo nudného doplňování i/y do sešitu luští dítě hádanky,
+                otevírá truhly a sbírá číslice k trezoru.
+              </p>
+              <ul>
+                <li>
+                  • Balíček <strong>5 spuštění</strong> pro opakované domácí
+                  hraní
+                </li>
+                <li>• Okamžitá nápověda vysvětlí, proč se píše Y nebo I</li>
+                <li>• Funguje na domácím počítači, notebooku i tabletu</li>
+                <li>• Jednorázová platba bez jakéhokoliv předplatného</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JAK FUNGUJE PŘÍSTUP -->
+      <section id="jak-to-funguje" class="section">
+        <div class="container">
+          <h2 class="section-title">Jak funguje platba na počet spuštění?</h2>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h4>Vyzkoušíte demo</h4>
+              <p>
+                Kliknete na ukázku u vybrané hry a hned vidíte, jak únikovka
+                vypadá a funguje.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h4>Získáte přístupový kód</h4>
+              <p>
+                Po objednání vybrané hry vám dorazí odkaz a unikátní kód nabitý
+                na 5 nebo 35 spuštění.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h4>Hrajete bez omezení</h4>
+              <p>
+                Kód zadáte na úvodní obrazovce hry. Každé spuštění plné hry
+                odečte 1 kredit z vašeho kódu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JEDNODUCHÁ OBJEDNÁVKA / ZÁJEM -->
+      <section id="objednavka" class="section section-alt">
+        <div class="container order-container">
+          <h2 class="section-title">Objednat přístup ke hře</h2>
+          <p class="section-desc">
+            Vyberte si hru a počet spuštění. (Zde následně napojíme platební
+            bránu SimpleShop / Učitelnice.)
+          </p>
+
+          <form class="order-form" onsubmit="handleOrder(event)">
+            <label>
+              Vybraná hra:
+              <select id="order-game">
+                <option value="Tajemství B-krystalu (3. + 4. třída)">
+                  Tajemství B-krystalu – po B (3. + 4. třída)
+                </option>
+                <option value="Záhada starého mlýna">
+                  Záhada starého mlýna (po L)
+                </option>
+                <option value="Únikovka po M">Únikovka po M (po M)</option>
+                <option value="Balíček všech 3 her (B + L + M)">
+                  Balíček všech 3 her (B + L + M)
+                </option>
+              </select>
+            </label>
+
+            <label>
+              Varianta spuštění:
+              <select id="order-plan">
+                <option value="doma">
+                  Domácí procvičování – 5 spuštění (49 Kč)
+                </option>
+                <option value="skola">
+                  Třídní licence – 35 spuštění (169 Kč)
+                </option>
+              </select>
+            </label>
+
+            <label>
+              Váš e-mail (kam pošleme odkaz a kód):
+              <input
+                type="email"
+                required
+                placeholder="napr. ucitelka@skola.cz"
+              />
+            </label>
+
+            <button
+              type="submit"
+              class="btn btn-buy"
+              style="width: 100%; margin-top: 8px"
+            >
+              Pokračovat k platbě ➔
+            </button>
+            <p id="order-msg" class="order-msg"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
       <div class="container">
-        <h2 class="section-title">Pro školní třídu i domácí procvičování</h2>
-        <div class="audience-grid">
-          <div class="audience-box">
-            <h3>👩‍🏫 Pro učitele 1. stupně</h3>
-            <p>
-              Ideální zpestření hodiny českého jazyka nebo opakování před písemkou.
-              Žáci se nikam neregistrují – jen otevřou odkaz a zadají třídní kód.
-            </p>
-            <ul>
-              <li>• Balíček <strong>35 spuštění</strong> vystačí pro celou třídu na tabletech či PC</li>
-              <li>• Lze hrát i společně na interaktivní tabuli</li>
-              <li>• Na konci hry vidíte přehled konkrétních chyb žáka</li>
-              <li>• Možnost platby na fakturu pro školy</li>
-            </ul>
-          </div>
-
-          <div class="audience-box">
-            <h3>🏡 Pro rodiče a děti</h3>
-            <p>
-              Místo nudného doplňování i/y do sešitu luští dítě hádanky, otevírá truhly
-              a sbírá číslice k trezoru.
-            </p>
-            <ul>
-              <li>• Balíček <strong>5 spuštění</strong> pro opakované domácí hraní</li>
-              <li>• Okamžitá nápověda vysvětlí, proč se píše Y nebo I</li>
-              <li>• Funguje na domácím počítači, notebooku i tabletu</li>
-              <li>• Jednorázová platba bez jakéhokoliv předplatného</li>
-            </ul>
-          </div>
-        </div>
+        <p>© 2026 Interaktivní únikovky • Vytvořeno pro radost z učení</p>
       </div>
-    </section>
+    </footer>
 
-    <!-- JAK FUNGUJE PŘÍSTUP -->
-    <section id="jak-to-funguje" class="section">
-      <div class="container">
-        <h2 class="section-title">Jak funguje platba na počet spuštění?</h2>
-        <div class="steps-grid">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h4>Vyzkoušíte demo</h4>
-            <p>Kliknete na ukázku u vybrané hry a hned vidíte, jak únikovka vypadá a funguje.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h4>Získáte přístupový kód</h4>
-            <p>Po objednání vybrané hry vám dorazí odkaz a unikátní kód nabitý na 5 nebo 35 spuštění.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h4>Hrajete bez omezení</h4>
-            <p>Kód zadáte na úvodní obrazovce hry. Každé spuštění plné hry odečte 1 kredit z vašeho kódu.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <script>
+      function selectGame(gameName) {
+        const select = document.getElementById("order-game");
+        if (select) select.value = gameName;
+      }
 
-    <!-- JEDNODUCHÁ OBJEDNÁVKA / ZÁJEM -->
-    <section id="objednavka" class="section section-alt">
-      <div class="container order-container">
-        <h2 class="section-title">Objednat přístup ke hře</h2>
-        <p class="section-desc">
-          Vyberte si hru a počet spuštění. (Zde následně napojíme platební bránu SimpleShop / Učitelnice.)
-        </p>
-
-        <form class="order-form" onsubmit="handleOrder(event)">
-          <label>
-            Vybraná hra:
-            <select id="order-game">
-              <option value="Tajemství B-krystalu">Tajemství B-krystalu (po B)</option>
-              <option value="Záhada starého mlýna">Záhada starého mlýna (po L)</option>
-              <option value="Únikovka po M">Únikovka po M (po M)</option>
-              <option value="Balíček všech 3 her (B + L + M)">Balíček všech 3 her (B + L + M)</option>
-            </select>
-          </label>
-
-          <label>
-            Varianta spuštění:
-            <select id="order-plan">
-              <option value="doma">Domácí procvičování – 5 spuštění (49 Kč)</option>
-              <option value="skola">Třídní licence – 35 spuštění (169 Kč)</option>
-            </select>
-          </label>
-
-          <label>
-            Váš e-mail (kam pošleme odkaz a kód):
-            <input type="email" required placeholder="napr. ucitelka@skola.cz" />
-          </label>
-
-          <button type="submit" class="btn btn-buy" style="width: 100%; margin-top: 8px;">
-            Pokračovat k platbě ➔
-          </button>
-          <p id="order-msg" class="order-msg"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 Interaktivní únikovky • Vytvořeno pro radost z učení</p>
-    </div>
-  </footer>
-
-  <script>
-    function selectGame(gameName) {
-      const select = document.getElementById("order-game");
-      if (select) select.value = gameName;
-    }
-
-    function handleOrder(e) {
-      e.preventDefault();
-      const game = document.getElementById("order-game").value;
-      const msg = document.getElementById("order-msg");
-      msg.textContent = `Děkujeme! Zde se otevře platební brána pro hru „${game}“.`;
-    }
-  </script>
-</body>
+      function handleOrder(e) {
+        e.preventDefault();
+        const game = document.getElementById("order-game").value;
+        const msg = document.getElementById("order-msg");
+        msg.textContent = `Děkujeme! Zde se otevře platební brána pro hru „${game}“.`;
+      }
+    </script>
+  </body>
 </html>

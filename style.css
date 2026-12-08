@@ -80,7 +80,9 @@ body {
   border: none;
   font-family: inherit;
   font-size: 1rem;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
 }
 
 .btn:hover {
@@ -88,7 +90,8 @@ body {
   filter: brightness(1.06);
 }
 
-.btn-primary, .btn-buy {
+.btn-primary,
+.btn-buy {
   background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
   color: #1e1b18;
   box-shadow: 0 4px 0 #b45309;
@@ -387,7 +390,9 @@ body {
   display: flex;
   flex-direction: column;
   border: 2px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .active-subject {
@@ -449,4 +454,22 @@ body {
 
 .coming-soon .subject-link {
   color: #94a3b8;
+}
+
+/* Dvojice tlačítek pro volbu 3. / 4. třídy */
+.demo-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.demo-split .btn-demo {
+  padding: 11px 10px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 420px) {
+  .demo-split {
+    grid-template-columns: 1fr;
+  }
 }
