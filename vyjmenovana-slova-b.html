@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vyjmenovaná slova po B – Ukázky a přístupový kód</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .breadcrumbs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+      .breadcrumbs a {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .hero-compact {
+        padding: 50px 0 44px;
+      }
+
+      /* ZÁLOŽKY NÁHLEDŮ */
+      .preview-tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+      .tab-btn {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: var(--text-muted);
+        padding: 11px 20px;
+        border-radius: 12px;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .tab-btn:hover {
+        border-color: var(--gold);
+        color: #fff;
+      }
+      .tab-btn.active {
+        background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+        color: #1e1b18;
+        border-color: transparent;
+      }
+      .tab-panel {
+        display: none;
+        animation: fadeIn 0.25s ease;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* RÁM PRO PRINTSCREENY */
+      .screenshot-frame {
+        max-width: 880px;
+        margin: 0 auto;
+        background: var(--bg-card);
+        border: 2px solid rgba(251, 191, 36, 0.35);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      }
+      .screenshot-topbar {
+        background: #0f172a;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border-subtle);
+        gap: 12px;
+      }
+      .screenshot-title {
+        color: var(--gold);
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .zoom-hint {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .screenshot-stage {
+        position: relative;
+        background: #090e1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 360px;
+        cursor: zoom-in;
+      }
+      .screenshot-stage img {
+        width: 100%;
+        max-height: 540px;
+        object-fit: contain;
+        display: block;
+      }
+      .slider-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(15, 23, 42, 0.82);
+        color: var(--gold);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        font-weight: 800;
+        cursor: pointer;
+        z-index: 5;
+        transition: background 0.2s ease;
+      }
+      .slider-arrow:hover {
+        background: var(--gold);
+        color: #1e1b18;
+      }
+      .slider-arrow.prev {
+        left: 14px;
+      }
+      .slider-arrow.next {
+        right: 14px;
+      }
+
+      /* MINIATURY PRO 6 OBRAZOVEK ÚNIKOVKY */
+      .thumbs-row {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+        padding: 14px 16px;
+        background: #0f172a;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .thumb-item {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        cursor: pointer;
+        opacity: 0.6;
+        transition: all 0.2s ease;
+        background: #1e293b;
+        text-align: center;
+      }
+      .thumb-item:hover,
+      .thumb-item.active {
+        opacity: 1;
+        border-color: var(--gold);
+      }
+      .thumb-item img {
+        width: 100%;
+        height: 54px;
+        object-fit: cover;
+        display: block;
+      }
+      .thumb-label {
+        display: block;
+        font-size: 0.72rem;
+        padding: 3px 4px;
+        color: #e2e8f0;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ZÁSTUPNÝ BOX PRO ROZDĚLANÝ PRACOVNÍ LIST */
+      .wip-box {
+        padding: 60px 24px;
+        text-align: center;
+        color: var(--text-muted);
+      }
+      .wip-box span {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 12px;
+      }
+
+      /* LIGHTBOX */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(9, 14, 26, 0.92);
+        backdrop-filter: blur(8px);
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        cursor: zoom-out;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox img {
+        max-width: 95%;
+        max-height: 90vh;
+        border-radius: 14px;
+        border: 2px solid rgba(251, 191, 36, 0.4);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 26px;
+        background: var(--gold);
+        color: #1e1b18;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      /* JEDNOTNÁ TESTOVACÍ KARTA / OBJEDNÁVKA */
+      .pricing-single {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .price-card {
+        background: var(--bg-card);
+        border: 2px solid var(--gold);
+        border-radius: 22px;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      }
+      .popular-tag {
+        position: absolute;
+        top: -14px;
+        right: 22px;
+        background: var(--gold);
+        color: #1e1b18;
+        font-weight: 800;
+        font-size: 0.8rem;
+        padding: 5px 14px;
+        border-radius: 50px;
+      }
+      .price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 10px 0 4px;
+      }
+      .price-amount {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--gold);
+      }
+      .price-old {
+        font-size: 1.15rem;
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+      .price-sub {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+      }
+      .feedback-note {
+        background: rgba(251, 191, 36, 0.1);
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        color: #fef3c7;
+        margin-bottom: 18px;
+        line-height: 1.55;
+      }
+      .package-list {
+        list-style: none;
+        margin-bottom: 22px;
+        font-size: 0.95rem;
+        color: #e2e8f0;
+      }
+      .package-list li {
+        margin-bottom: 9px;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .btn-block {
+        width: 100%;
+        text-align: center;
+        padding: 15px 20px;
+        font-size: 1.02rem;
+        margin-top: auto;
+      }
+      .existing-code-note {
+        text-align: center;
+        margin-top: 28px;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+      }
+      .existing-code-note a {
+        color: var(--gold);
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 680px) {
+        .thumbs-row {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .price-card {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HORNÍ NAVIGACE -->
+    <nav class="top-nav">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">🔐</span>
+          <span>Únikovky pro děti</span>
+        </a>
+        <div class="nav-links">
+          <a href="vyjmenovana-slova.html">← Zpět na všechna písmena</a>
+          <a href="#co-dostanete">Ukázky ze hry</a>
+          <a href="#objednavka">Koupit přístup</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HLAVIČKA BALÍČKU B -->
+    <header class="hero hero-compact">
+      <div class="hero-glow"></div>
+      <div class="container hero-content">
+        <div class="breadcrumbs">
+          <a href="index.html">Domů</a> <span>/</span>
+          <a href="cesky-jazyk.html">Český jazyk</a> <span>/</span>
+          <a href="vyjmenovana-slova.html">Vyjmenovaná slova</a> <span>/</span>
+          <strong>Po písmenu B</strong>
+        </div>
+        <span class="badge">💎 3. a 4. třída ZŠ • Tajemství B-krystalu</span>
+        <h1>Vyjmenovaná slova po B</h1>
+        <p class="subtitle">
+          Kompletní balíček: únikovka pro 3. třídu, rozšířená výprava pro 4.
+          třídu, interaktivní trenažér, pracovní list k tisku i metodika.
+        </p>
+        <div class="hero-actions">
+          <a href="#objednavka" class="btn btn-primary"
+            >🎉 Získat testovací přístup za 29 Kč ↓</a
+          >
+          <a href="#co-dostanete" class="btn btn-secondary"
+            >🖼️ Prohlédnout ukázky ↓</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. SEKCE: REÁLNÉ NÁHLEDY (PRINTSCREENY Z APLIKACE A MATERIÁLŮ) -->
+      <section id="co-dostanete" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">Ukázky z aplikace a materiálů</h2>
+          <p class="section-desc">
+            Podívejte se přímo do prostředí hry, trenažéru, pracovního listu i
+            metodiky. Kliknutím na obrázek ho zvětšíte.
+          </p>
+
+          <!-- ZÁLOŽKY -->
+          <div class="preview-tabs">
+            <button
+              type="button"
+              class="tab-btn active"
+              onclick="openPreviewTab(event, 'tab-escape')"
+            >
+              🏰 Únikovka (6 obrazovek)
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              onclick="openPreviewTab(event, 'tab-trainer')"
+            >
+              ⚡ Trenažér
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              onclick="openPreviewTab(event, 'tab-worksheet')"
+            >
+              📄 Pracovní list (PDF)
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              onclick="openPreviewTab(event, 'tab-method')"
+            >
+              📘 Metodika
+            </button>
+          </div>
+
+          <!-- ZÁLOŽKA 1: 6 PRINTSCREENŮ Z ÚNIKOVKY -->
+          <div id="tab-escape" class="tab-panel active">
+            <div class="screenshot-frame">
+              <div class="screenshot-topbar">
+                <span class="screenshot-title" id="escape-caption"
+                  >1 / 6 • Úvodní mapa a zadání mise</span
+                >
+                <span class="zoom-hint">🔍 Kliknutím na obrázek zvětšíte</span>
+              </div>
+
+              <div
+                class="screenshot-stage"
+                onclick="
+                  openLightbox(document.getElementById('escape-main-img').src)
+                "
+              >
+                <button
+                  type="button"
+                  class="slider-arrow prev"
+                  onclick="
+                    event.stopPropagation();
+                    changeEscapeSlide(-1);
+                  "
+                >
+                  ❮
+                </button>
+                <img
+                  id="escape-main-img"
+                  src="unikovka-b-1.jpg"
+                  alt="Náhled únikové hry po B 1"
+                />
+                <button
+                  type="button"
+                  class="slider-arrow next"
+                  onclick="
+                    event.stopPropagation();
+                    changeEscapeSlide(1);
+                  "
+                >
+                  ❯
+                </button>
+              </div>
+
+              <!-- 6 MINIATUR -->
+              <div class="thumbs-row">
+                <div class="thumb-item active" onclick="setEscapeSlide(0)">
+                  <img src="unikovka-b-1.jpg" alt="Obrazovka 1" />
+                  <span class="thumb-label">1. Mapa hradu</span>
+                </div>
+                <div class="thumb-item" onclick="setEscapeSlide(1)">
+                  <img src="unikovka-b-2.jpg" alt="Obrazovka 2" />
+                  <span class="thumb-label">2. Komnata 1</span>
+                </div>
+                <div class="thumb-item" onclick="setEscapeSlide(2)">
+                  <img src="unikovka-b-3.jpg" alt="Obrazovka 3" />
+                  <span class="thumb-label">3. Komnata 2</span>
+                </div>
+                <div class="thumb-item" onclick="setEscapeSlide(3)">
+                  <img src="unikovka-b-4.jpg" alt="Obrazovka 4" />
+                  <span class="thumb-label">4. Komnata 3</span>
+                </div>
+                <div class="thumb-item" onclick="setEscapeSlide(4)">
+                  <img src="unikovka-b-5.jpg" alt="Obrazovka 5" />
+                  <span class="thumb-label">5. Komnata 4</span>
+                </div>
+                <div class="thumb-item" onclick="setEscapeSlide(5)">
+                  <img src="unikovka-b-6.jpg" alt="Obrazovka 6" />
+                  <span class="thumb-label">6. Finální truhla</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZÁLOŽKA 2: 1 PRINTSCREEN Z TRENAŽÉRU -->
+          <div id="tab-trainer" class="tab-panel">
+            <div class="screenshot-frame">
+              <div class="screenshot-topbar">
+                <span class="screenshot-title"
+                  >Interaktivní trenažér • Rychlé procvičování pravopisu</span
+                >
+                <span class="zoom-hint">🔍 Kliknutím na obrázek zvětšíte</span>
+              </div>
+              <div
+                class="screenshot-stage"
+                onclick="openLightbox('trenazer-b.jpg')"
+              >
+                <img
+                  src="trenazer-b.jpg"
+                  alt="Náhled interaktivního trenažéru po B"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- ZÁLOŽKA 3: 1 PRINTSCREEN PRACOVNÍHO LISTU -->
+          <div id="tab-worksheet" class="tab-panel">
+            <div class="screenshot-frame">
+              <div class="screenshot-topbar">
+                <span class="screenshot-title"
+                  >Pracovní list k tisku (A4 PDF)</span
+                >
+                <span class="zoom-hint">🔍 Kliknutím na obrázek zvětšíte</span>
+              </div>
+              <div
+                class="screenshot-stage"
+                onclick="openLightbox('pracovni-list-b-1.jpg')"
+              >
+                <img
+                  src="pracovni-list-b-1.jpg"
+                  alt="Náhled pracovního listu po B v PDF"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'block';
+                  "
+                />
+                <div class="wip-box" style="display: none">
+                  <span>📄</span>
+                  <strong>Náhled pracovního listu právě dokončujeme</strong>
+                  <p>
+                    Součástí balíčku je pracovní list formátu A4 připravený k
+                    okamžitému tisku.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZÁLOŽKA 4: 1 PRINTSCREEN Z METODIKY -->
+          <div id="tab-method" class="tab-panel">
+            <div class="screenshot-frame">
+              <div class="screenshot-topbar">
+                <span class="screenshot-title"
+                  >Metodický list a klíč řešení pro učitele i rodiče</span
+                >
+                <span class="zoom-hint">🔍 Kliknutím na obrázek zvětšíte</span>
+              </div>
+              <div
+                class="screenshot-stage"
+                onclick="openLightbox('metodika-b-1.jpg')"
+              >
+                <img
+                  src="metodika-b-1.jpg"
+                  alt="Náhled metodického listu po B"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SEKCE: JEDNOTNÝ TESTOVACÍ BALÍČEK ZA 29 KČ -->
+      <section id="objednavka" class="section">
+        <div class="container">
+          <h2 class="section-title">Zaváděcí nabídka pro první testery</h2>
+          <p class="section-desc">
+            Jednorázová platba bez předplatného. Ihned po zaplacení vám e-mailem
+            přijde unikátní přístupový kód i PDF materiály k tisku.
+          </p>
+
+          <div class="pricing-single">
+            <div class="price-card">
+              <span class="popular-tag">🎉 Zaváděcí cena pro testery</span>
+              <div class="card-meta">Pro jednotlivce, rodiny i celé třídy</div>
+              <h3>Kompletní balíček Vyjmenovaná slova po B</h3>
+              <div class="price-row">
+                <span class="price-amount">29 Kč</span>
+              </div>
+              <div class="price-sub">
+                Jednorázově • Unikátní kód na 100 spuštění
+              </div>
+
+              <div class="feedback-note">
+                💬 <strong>Proč jen 29 Kč?</strong> Hledám rodiče a učitele,
+                kteří ji vyzkouší s dětmi v praxi a pošlou mi krátkou zpětnou
+                vazbu.
+              </div>
+
+              <ul class="package-list">
+                <li>
+                  <span>✔</span>
+                  <span>
+                    <strong>Unikátní kód na 100 spuštění</strong> – bohatě stačí
+                    na opakované domácí trénování i pro celou třídu (až 3× celá
+                    třída na tabletech či PC)
+                  </span>
+                </li>
+                <li>
+                  <span>✔</span>
+                  <span>
+                    Odemkne celý rozcestník: <strong>3. třída</strong>,
+                    <strong>4. třída</strong> i neomezený
+                    <strong>trenažér</strong>
+                  </span>
+                </li>
+                <li>
+                  <span>✔</span>
+                  <span>
+                    <strong>PDF balíček k tisku:</strong> Pracovní list pro žáky
+                    a metodika.
+                  </span>
+                </li>
+              </ul>
+
+              <!-- ZDE VLOŽ ODKAZ NA PLATEBNÍ STRÁNKU SIMPLESHOPU NEBO EMBED FORMULÁŘ -->
+              <a
+                href="https://form.simpleshop.cz/qG8yq/buy/"
+                target="_blank"
+                class="btn btn-primary btn-block"
+              >
+                💳 Koupit testovací kód na 100 spuštění (29 Kč) ➔
+              </a>
+            </div>
+          </div>
+
+          <!-- ODKAZ PRO TY, KDO UŽ KÓD MAJÍ -->
+          <p class="existing-code-note">
+            🔑 Už máte zakoupený přístupový kód?
+            <a
+              href="https://TVOJE-JMENO.github.io/NAZEV-REPOZITARE-B/"
+              target="_blank"
+            >
+              Otevřít rozcestník B a zadat kód ➔
+            </a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ZVĚTŠENÍ OBRÁZKU (LIGHTBOX) -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Zvětšený náhled" />
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>© 2026 Interaktivní únikové hry • Vyjmenovaná slova po B</p>
+      </div>
+    </footer>
+
+    <script>
+      function openPreviewTab(evt, tabId) {
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((panel) => panel.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+      }
+
+      const escapeSlides = [
+        {
+          src: "unikovka-b-1.jpg",
+          caption: "1 / 6 • Úvodní mapa a zadání mise",
+        },
+        { src: "unikovka-b-2.jpg", caption: "2 / 6 • 1. stanoviště únikovky" },
+        { src: "unikovka-b-3.jpg", caption: "3 / 6 • 2. stanoviště únikovky" },
+        { src: "unikovka-b-4.jpg", caption: "4 / 6 • 3. stanoviště únikovky" },
+        { src: "unikovka-b-5.jpg", caption: "5 / 6 • 4. stanoviště únikovky" },
+        {
+          src: "unikovka-b-6.jpg",
+          caption: "6 / 6 • 5. stanoviště a odemčení pokladu",
+        },
+      ];
+      let currentEscapeIndex = 0;
+
+      function setEscapeSlide(index) {
+        currentEscapeIndex = index;
+        const mainImg = document.getElementById("escape-main-img");
+        const captionEl = document.getElementById("escape-caption");
+        mainImg.src = escapeSlides[index].src;
+        captionEl.textContent = escapeSlides[index].caption;
+
+        document.querySelectorAll(".thumb-item").forEach((thumb, i) => {
+          thumb.classList.toggle("active", i === index);
+        });
+      }
+
+      function changeEscapeSlide(step) {
+        const nextIndex =
+          (currentEscapeIndex + step + escapeSlides.length) %
+          escapeSlides.length;
+        setEscapeSlide(nextIndex);
+      }
+
+      function openLightbox(src) {
+        const lb = document.getElementById("lightbox");
+        const lbImg = document.getElementById("lightbox-img");
+        lbImg.src = src;
+        lb.classList.add("open");
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    </script>
+  </body>
+</html>

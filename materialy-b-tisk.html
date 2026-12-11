@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+      Vyjmenovaná slova po B – Pracovní list, domácí trénink a metodika
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Rubik", sans-serif;
+        background: #e2e8f0;
+        color: #1e293b;
+        line-height: 1.5;
+        padding: 20px;
+      }
+      .print-bar {
+        max-width: 210mm;
+        margin: 0 auto 16px;
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 14px 20px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .print-btn {
+        background: #fbbf24;
+        color: #1e1b18;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      /* STRÁNKA A4 */
+      .a4-page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 24px;
+        background: #ffffff;
+        padding: 15mm 16mm;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-radius: 6px;
+        position: relative;
+        page-break-after: always;
+      }
+      .a4-page:last-child {
+        page-break-after: auto;
+      }
+
+      .sheet-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 3px solid #f59e0b;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        gap: 12px;
+      }
+      .sheet-badge {
+        display: inline-block;
+        background: #fef3c7;
+        color: #b45309;
+        font-weight: 800;
+        font-size: 0.72rem;
+        padding: 3px 10px;
+        border-radius: 50px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+      .sheet-header h1 {
+        font-size: 1.45rem;
+        color: #0f172a;
+        line-height: 1.2;
+      }
+      .student-box {
+        font-size: 0.85rem;
+        color: #334155;
+        text-align: right;
+        line-height: 1.7;
+      }
+
+      .task-box {
+        border: 1.5px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 12px 15px;
+        margin-bottom: 12px;
+        background: #f8fafc;
+      }
+      .task-title {
+        font-weight: 800;
+        font-size: 0.96rem;
+        color: #0f172a;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .task-sub {
+        font-size: 0.84rem;
+        color: #475569;
+        margin-bottom: 8px;
+      }
+
+      /* ÚKOL 1: ZRCADLA */
+      .mirror-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 16px;
+        font-size: 0.9rem;
+      }
+      .mirror-item {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+      .choice-pill {
+        font-weight: 700;
+        color: #b45309;
+      }
+
+      /* ÚKOL 2: TRUHLIČKY */
+      .chests-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .chest-col {
+        background: #fff;
+        border: 1.5px dashed #94a3b8;
+        border-radius: 8px;
+        padding: 7px;
+        min-height: 64px;
+      }
+      .chest-col strong {
+        display: block;
+        text-align: center;
+        font-size: 0.82rem;
+        background: #fef3c7;
+        color: #92400e;
+        border-radius: 5px;
+        padding: 2px 4px;
+        margin-bottom: 6px;
+      }
+      .word-pool {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .word-chip {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+      }
+
+      /* ÚKOL 3: DOPIS OD SKŘÍTKA CHYBÍKA */
+      .chybik-letter {
+        background: #fffbeb;
+        border: 1.5px solid #fcd34d;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+      .correction-lines {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: #334155;
+      }
+
+      /* ÚKOL 4: VÁHA MOUDROSTI & KÓD TRUHLY */
+      .riddle-list {
+        font-size: 0.88rem;
+        display: grid;
+        gap: 5px;
+      }
+      .code-box-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 10px 16px;
+        border-radius: 10px;
+        margin-top: 8px;
+      }
+      .code-slots {
+        display: flex;
+        gap: 6px;
+      }
+      .code-slot {
+        width: 28px;
+        height: 32px;
+        border: 2px solid #fbbf24;
+        border-radius: 6px;
+        background: #1e293b;
+        display: inline-block;
+      }
+
+      /* DOMÁCÍ TRÉNOVÁNÍ */
+      .home-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        margin-top: 6px;
+      }
+      .home-table th,
+      .home-table td {
+        border: 1px solid #cbd5e1;
+        padding: 6px 10px;
+        text-align: left;
+      }
+      .home-table th {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      .stars-strip {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: #92400e;
+      }
+
+      /* METODIKA */
+      .method-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .method-card {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.84rem;
+      }
+      .method-card h3 {
+        font-size: 0.92rem;
+        color: #0f172a;
+        margin-bottom: 4px;
+      }
+      .key-box {
+        background: #f0fdf4;
+        border: 1.5px solid #86efac;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 0.83rem;
+      }
+      .key-box h3 {
+        color: #166534;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+      }
+      .key-box p {
+        margin-bottom: 4px;
+      }
+
+      .sheet-footer {
+        position: absolute;
+        bottom: 10mm;
+        left: 16mm;
+        right: 16mm;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: #64748b;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        .print-bar {
+          display: none;
+        }
+        .a4-page {
+          box-shadow: none;
+          margin: 0;
+          border-radius: 0;
+          width: 100%;
+          min-height: 297mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-bar">
+      <div>
+        <strong>Výukové materiály k únikovce: Vyjmenovaná slova po B</strong
+        ><br />
+        <span style="font-size: 0.85rem; color: #cbd5e1"
+          >3 samostatné listy A4 (Pracovní list + Domácí trénink +
+          Metodika)</span
+        >
+      </div>
+      <button class="print-btn" onclick="window.print()">
+        🖨️ Vytisknout / Uložit jako PDF
+      </button>
+    </div>
+
+    <!-- =========================================================
+       LIST 1: PRACOVNÍ LIST DO HODINY (NAVRZUJE NA ÚNIKOVKU)
+       ========================================================= -->
+    <section class="a4-page">
+      <div class="sheet-header">
+        <div>
+          <span class="sheet-badge">Pracovní list • 3. a 4. třída ZŠ</span>
+          <h1>💎 Tajemství B-krystalu – Zápisník detektiva</h1>
+        </div>
+        <div class="student-box">
+          Jméno: _______________________<br />
+          Třída: ________ Datum: _________
+        </div>
+      </div>
+
+      <!-- 1. KOMNATA ZRCADEL -->
+      <div class="task-box">
+        <div class="task-title">
+          1. Komnata zrcadel – Zakroužkuj správné slovo do věty
+        </div>
+        <div class="mirror-grid">
+          <div class="mirror-item">
+            V neděli chceme všichni
+            <span class="choice-pill">( BÝT / BÍT )</span> doma.
+          </div>
+          <div class="mirror-item">
+            Musím si <span class="choice-pill">( DOBÝT / DOBÍT )</span> vybitý
+            mobil.
+          </div>
+          <div class="mirror-item">
+            Slepice sedly v kurníku na
+            <span class="choice-pill">( BYDLO / BIDLO )</span>.
+          </div>
+          <div class="mirror-item">
+            Na zahradě rostlo vysoké
+            <span class="choice-pill">( BÝLÍ / BÍLÝ )</span>.
+          </div>
+          <div class="mirror-item">
+            Orloj v poledne hlasitě
+            <span class="choice-pill">( BYL / BIL )</span>.
+          </div>
+          <div class="mirror-item">
+            Tesař musel hřebíky
+            <span class="choice-pill">( PŘIBÍT / PŘIBÝT )</span> prkno.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TRUHLIČKY S PŘÍBUZNÝMI SLOVY -->
+      <div class="task-box">
+        <div class="task-title">
+          2. Truhličky slov – Roztřiď slova do správných truhliček (2 chytáky
+          škrtni!)
+        </div>
+        <div class="word-pool">
+          <span class="word-chip">bývalý</span>
+          <span class="word-chip">bydliště</span>
+          <span class="word-chip">bylinkový</span>
+          <span class="word-chip">bystřina</span>
+          <span class="word-chip">bizon</span>
+          <span class="word-chip">živobytí</span>
+          <span class="word-chip">býložravec</span>
+          <span class="word-chip">zabydlet se</span>
+          <span class="word-chip">bílý</span>
+          <span class="word-chip">bystrozraký</span>
+        </div>
+        <div class="chests-grid">
+          <div class="chest-col"><strong>1. BÝT</strong></div>
+          <div class="chest-col"><strong>2. BYDLIT</strong></div>
+          <div class="chest-col"><strong>3. BYSTRÝ</strong></div>
+          <div class="chest-col"><strong>4. BYLINA</strong></div>
+        </div>
+      </div>
+
+      <!-- 3. DETEKTIVNÍ LUPA – DOPIS OD SKŘÍTKA CHYBÍKA -->
+      <div class="task-box">
+        <div class="task-title">
+          3. Detektivní lupa – Najdi a podtrhni 4 pravopisné chyby v dopise
+          skřítka Chybíka
+        </div>
+        <div class="chybik-letter">
+          „Milí detektivové, přebívám teď v novém bitě. Na louce mám bílého bíka
+          a na zahradě sbírám léčivé biliny. Váš skřítek Chybík.“
+        </div>
+        <div class="correction-lines">
+          Napiš opravená slova správně: 1. ______________ &nbsp; 2.
+          ______________ &nbsp; 3. ______________ &nbsp; 4. ______________
+        </div>
+      </div>
+
+      <!-- 4. HRADNÍ VÁHA MOUDROSTI -->
+      <div class="task-box">
+        <div class="task-title">
+          4. Hradní váha moudrosti – Doplň tajenku podle hádanek (doplň i/í nebo
+          y/ý)
+        </div>
+        <div class="riddle-list">
+          <div>
+            a) Rychlý horský potok nebo prudká říčka: &nbsp;
+            <strong>B _ S T Ř I N A</strong>
+          </div>
+          <div>
+            b) Starý lidový zvyk nebo tradice: &nbsp;
+            <strong>O B _ Č E J</strong>
+          </div>
+          <div>
+            c) Hospodářská zvířata na statku (krávy, ovce, kozy): &nbsp;
+            <strong>D O B _ T E K</strong>
+          </div>
+          <div>d) Samice koně: &nbsp; <strong>K O B _ L A</strong></div>
+        </div>
+        <div class="code-box-row">
+          <div>
+            <strong>🔐 Tajný kód z hradní truhly:</strong><br />
+            <span style="font-size: 0.78rem; color: #cbd5e1"
+              >Zapiš si čísla ze hry nebo počty doplněných tvrdých Y v úkolu
+              4:</span
+            >
+          </div>
+          <div class="code-slots">
+            <span class="code-slot"></span>
+            <span class="code-slot"></span>
+            <span class="code-slot"></span>
+            <span class="code-slot"></span>
+            <span class="code-slot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>Interaktivní únikové hry • Vyjmenovaná slova po B</span>
+        <span>List 1 / 3 • Pracovní list pro žáky</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       LIST 2: DOMÁCÍ TRÉNOVÁNÍ (PRO RODIČE A DĚTI K TRENAŽÉRU)
+       ========================================================= -->
+    <section class="a4-page">
+      <div class="sheet-header">
+        <div>
+          <span class="sheet-badge"
+            >Domácí trénování • K interaktivnímu trenažéru</span
+          >
+          <h1>⚡ Rychlý trénink vyjmenovaných slov po B</h1>
+        </div>
+        <div class="student-box">
+          Detektiv: _____________________<br />
+          Získáno hvězdiček: ⭐ ________
+        </div>
+      </div>
+
+      <!-- 1. ŘADA VYJMENOVANÝCH SLOV -->
+      <div class="task-box">
+        <div class="task-title">
+          1. Přehled vyjmenovaných slov po B (Tahák pro kontrolu)
+        </div>
+        <p style="font-size: 0.9rem; color: #0f172a; font-weight: 600">
+          být • bydlit • obyvatel • byt • příbytek • nábytek • dobytek • obyčej
+          • bystrý • bylina • kobyla • býk • babyka
+        </p>
+      </div>
+
+      <!-- 2. PŘEHLED ZÁLUDNÝCH DVOJIC -->
+      <div class="task-box">
+        <div class="task-title">
+          2. Pozor na význam! Dvojice slov z Komnaty zrcadel
+        </div>
+        <table class="home-table">
+          <thead>
+            <tr>
+              <th>Tvrdé Y / Ý (souvisí s BÝT)</th>
+              <th>Měkké I / Í (nesouvisí s BÝT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>být</strong> (existovat, nacházet se doma)</td>
+              <td><strong>bít</strong> (tlouct, zvonit – hodiny bijí)</td>
+            </tr>
+            <tr>
+              <td><strong>dobýt</strong> (získat hrad, pevnost)</td>
+              <td><strong>dobít</strong> (doplnit baterii v mobilu)</td>
+            </tr>
+            <tr>
+              <td><strong>nabýt</strong> (získat majetek, vědomosti)</td>
+              <td><strong>nabít</strong> (vložit náboj do zbraně, energii)</td>
+            </tr>
+            <tr>
+              <td><strong>odbýt</strong> (udělat úkol nedbale)</td>
+              <td><strong>odbít</strong> (hodiny odbily půlnoc)</td>
+            </tr>
+            <tr>
+              <td><strong>přibýt</strong> (zvětšit množství – přibude voda)</td>
+              <td><strong>přibít</strong> (připevnit hřebíkem)</td>
+            </tr>
+            <tr>
+              <td><strong>býlí</strong> (plevel na zahradě – od bylina)</td>
+              <td><strong>bílý</strong> (barva jako sníh)</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>bydlo</strong> (obydlí, domov – pálí ho dobré bydlo)
+              </td>
+              <td><strong>bidlo</strong> (dřevěná tyč pro slepice)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. DOMÁCÍ ROZCVIČKA -->
+      <div class="task-box">
+        <div class="task-title">
+          3. Pětiminutová rozcvička – Doplň i/í nebo y/ý
+        </div>
+        <div class="mirror-grid">
+          <div class="mirror-item">
+            1. b _ lý sníh
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5. nab _ t
+            vědomosti
+          </div>
+          <div class="mirror-item">
+            2. b _ lina na čaj &nbsp;&nbsp;&nbsp;&nbsp; 6. nab _ t telefon
+          </div>
+          <div class="mirror-item">
+            3. b _ zon v zoo &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7. b _ strá
+            veverka
+          </div>
+          <div class="mirror-item">
+            4. b _ k na louce &nbsp;&nbsp;&nbsp;&nbsp; 8. prásknout b _ čem
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. SLEDOVÁNÍ POKROKU V DOMÁCÍM TRENAŽÉRU -->
+      <div class="task-box">
+        <div class="task-title">
+          4. Výzva k domácímu trenažéru (Sbírej hvězdičky ⭐)
+        </div>
+        <div class="task-sub">
+          Otevři si na počítači nebo tabletu <strong>Domácí trenažér</strong> a
+          za každé splněné kolo si vybarvi jednu hvězdičku:
+        </div>
+        <div class="stars-strip">
+          <span>🪞 Zrcadla: ☆ ☆ ☆</span>
+          <span>🧰 Truhličky: ☆ ☆ ☆</span>
+          <span>📚 Bludiště: ☆ ☆ ☆</span>
+          <span>🔍 Lupa: ☆ ☆ ☆</span>
+          <span>⚖️ Váha: ☆ ☆ ☆</span>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <span>Interaktivní únikové hry • Domácí trénování po B</span>
+        <span>List 2 / 3 • Pro rodiče a děti</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+       LIST 3: METODIKA PRO UČITELE A RODIČE + KLÍČ ŘEŠENÍ
+       ========================================================= -->
+    <section class="a4-page">
+      <div class="sheet-header">
+        <div>
+          <span class="sheet-badge"
+            >Metodický list a řešení • Pro učitele i rodiče</span
+          >
+          <h1>📘 Průvodce hrou: Vyjmenovaná slova po B</h1>
+        </div>
+        <div class="student-box">
+          Ročník: 3. a 4. třída ZŠ<br />
+          Čas: 20–35 minut
+        </div>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>🎯 Cíl a struktura balíčku</h3>
+          <p>
+            Žáci řeší 5 stanovišť na mapě hradu, za každé získají číslici do
+            zámku (kód <strong>3-7-1-9-4</strong>) a na konci odemknou truhlu s
+            diplomem.
+          </p>
+          <ul style="margin-left: 16px; margin-top: 4px">
+            <li>
+              <strong>3. třída:</strong> kratší věty, základní řada slov, 2
+              dopisy po 3 chybách.
+            </li>
+            <li>
+              <strong>4. třída:</strong> těžší předpony (dobýt/dobít,
+              přibýt/přibít), 2 kola truhliček, 3 dopisy po 4 chybách.
+            </li>
+            <li>
+              <strong>Trenažér:</strong> nekonečné procvičování s náhodným losem
+              ze zásoby vět bez časového stresu.
+            </li>
+          </ul>
+        </div>
+
+        <div class="method-card">
+          <h3>🏫 Jak hru zapojit ve výuce</h3>
+          <ul style="margin-left: 16px">
+            <li>
+              <strong>Tablety / PC učebna:</strong> žáci pracují samostatně nebo
+              ve dvojicích se svým přístupovým kódem.
+            </li>
+            <li>
+              <strong>Interaktivní tabule:</strong> společné luštění celé třídy
+              – děti hlasují o výběru zrcadla či cesty bludištěm.
+            </li>
+            <li>
+              <strong>Zpětná vazba:</strong> po otevření truhly se výsledky i
+              konkrétní chyby žáka automaticky zapíší učiteli do přehledové
+              tabulky.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KOMPLETNÍ KLÍČ ŘEŠENÍ -->
+      <div class="key-box">
+        <h3>✅ Klíč řešení k pracovnímu listu a domácímu trénování</h3>
+        <p>
+          <strong>List 1 – Úkol 1 (Zrcadla):</strong>
+          1. <strong>BÝT</strong> (existovat) • 2.
+          <strong>DOBÍT</strong> (energii) • 3. <strong>BIDLO</strong> (pro
+          slepice) • 4. <strong>BÝLÍ</strong> (plevel) • 5.
+          <strong>BIL</strong> (tloukl) • 6. <strong>PŘIBÍT</strong> (hřebíkem).
+        </p>
+        <p>
+          <strong>List 1 – Úkol 2 (Truhličky):</strong><br />
+          • <em>1. BÝT:</em> bývalý, živobytí &nbsp;|&nbsp; •
+          <em>2. BYDLIT:</em> bydliště, zabydlet se &nbsp;|&nbsp; •
+          <em>3. BYSTRÝ:</em> bystřina, bystrozraký &nbsp;|&nbsp; •
+          <em>4. BYLINA:</em> bylinkový, býložravec.<br />
+          • <em>Škrtnuté chytáky (měkké I/Í):</em> <strong>bizon, bílý</strong>.
+        </p>
+        <p>
+          <strong>List 1 – Úkol 3 (Dopis od skřítka Chybíka):</strong>
+          1. <strong>přebývám</strong> (místo přebívám) • 2.
+          <strong>bytě</strong> (místo bitě) • 3. <strong>býka</strong> (místo
+          bíka) • 4. <strong>byliny</strong> (místo biliny).
+        </p>
+        <p>
+          <strong>List 1 – Úkol 4 (Váha moudrosti):</strong>
+          a) b<strong>y</strong>střina • b) ob<strong>y</strong>čej • c)
+          dob<strong>y</strong>tek • d) kob<strong>y</strong>la.
+          <em>(Finální kód ze hry: <strong>3 – 7 – 1 – 9 – 4</strong>).</em>
+        </p>
+        <p style="margin-bottom: 0">
+          <strong>List 2 – Úkol 3 (Domácí rozcvička):</strong>
+          1. b<strong>í</strong>lý • 2. b<strong>y</strong>lina • 3.
+          b<strong>i</strong>zon • 4. b<strong>ý</strong>k • 5.
+          nab<strong>ý</strong>t (vědomosti) • 6. nab<strong>í</strong>t
+          (telefon) • 7. b<strong>y</strong>strá • 8. b<strong>i</strong>čem.
+        </p>
+      </div>
+
+      <div class="sheet-footer">
+        <span
+          >Interaktivní únikové hry • Metodický list pro učitele a rodiče</span
+        >
+        <span>List 3 / 3 • Klíč řešení</span>
+      </div>
+    </section>
+  </body>
+</html>
