@@ -188,7 +188,7 @@
         text-overflow: ellipsis;
       }
 
-      /* ZÁSTUPNÝ BOX PRO ROZDĚLANÝ PRACOVNÍ LIST */
+      /* ZÁSTUPNÝ BOX PRO OBRÁZEK */
       .wip-box {
         padding: 60px 24px;
         text-align: center;
@@ -366,7 +366,8 @@
         <h1>Vyjmenovaná slova po B</h1>
         <p class="subtitle">
           Kompletní balíček: únikovka pro 3. třídu, rozšířená výprava pro 4.
-          třídu, interaktivní trenažér, pracovní list k tisku i metodika.
+          třídu, interaktivní trenažér, přehled výsledků žáků, pracovní list k
+          tisku i metodika.
         </p>
         <div class="hero-actions">
           <a href="#objednavka" class="btn btn-primary"
@@ -385,8 +386,8 @@
         <div class="container">
           <h2 class="section-title">Ukázky z aplikace a materiálů</h2>
           <p class="section-desc">
-            Podívejte se přímo do prostředí hry, trenažéru, pracovního listu i
-            metodiky. Kliknutím na obrázek ho zvětšíte.
+            Podívejte se přímo do prostředí hry, trenažéru, přehledu výsledků,
+            pracovního listu i metodiky. Kliknutím na obrázek ho zvětšíte.
           </p>
 
           <!-- ZÁLOŽKY -->
@@ -404,6 +405,13 @@
               onclick="openPreviewTab(event, 'tab-trainer')"
             >
               ⚡ Trenažér
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              onclick="openPreviewTab(event, 'tab-results')"
+            >
+              📊 Přehled výsledků
             </button>
             <button
               type="button"
@@ -515,7 +523,42 @@
             </div>
           </div>
 
-          <!-- ZÁLOŽKA 3: 1 PRINTSCREEN PRACOVNÍHO LISTU -->
+          <!-- ZÁLOŽKA 3: PŘEHLED VÝSLEDKŮ A CHYB ŽÁKŮ PRO VYUČUJÍCÍ -->
+          <div id="tab-results" class="tab-panel">
+            <div class="screenshot-frame">
+              <div class="screenshot-topbar">
+                <span class="screenshot-title"
+                  >Přehled výsledků třídy • Časy, počet chyb a konkrétní chybná
+                  slova žáků</span
+                >
+                <span class="zoom-hint">🔍 Kliknutím na obrázek zvětšíte</span>
+              </div>
+              <div
+                class="screenshot-stage"
+                onclick="openLightbox('vysledky-b.jpg')"
+              >
+                <img
+                  src="vysledky-b.jpg"
+                  alt="Náhled přehledu výsledků a chyb žáků pro vyučující"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.style.display = 'block';
+                  "
+                />
+                <div class="wip-box" style="display: none">
+                  <span>📊</span>
+                  <strong>Přehled výsledků a chyb žáků pod vaším kódem</strong>
+                  <p>
+                    Po zadání přístupového kódu vidí učitel i rodič přehlednou
+                    tabulku se jmény žáků, časem řešení a konkrétními slovy, ve
+                    kterých žáci chybovali.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZÁLOŽKA 4: 1 PRINTSCREEN PRACOVNÍHO LISTU -->
           <div id="tab-worksheet" class="tab-panel">
             <div class="screenshot-frame">
               <div class="screenshot-topbar">
@@ -548,7 +591,7 @@
             </div>
           </div>
 
-          <!-- ZÁLOŽKA 4: 1 PRINTSCREEN Z METODIKY -->
+          <!-- ZÁLOŽKA 5: 1 PRINTSCREEN Z METODIKY -->
           <div id="tab-method" class="tab-panel">
             <div class="screenshot-frame">
               <div class="screenshot-topbar">
@@ -618,16 +661,24 @@
                 <li>
                   <span>✔</span>
                   <span>
+                    <strong>Přehled výsledků a chyb žáků:</strong> pod svým
+                    kódem si vyučující i rodič snadno zobrazí časy, skóre i
+                    konkrétní slova, ve kterých děti chybovaly
+                  </span>
+                </li>
+                <li>
+                  <span>✔</span>
+                  <span>
                     <strong>PDF balíček k tisku:</strong> Pracovní list pro žáky
-                    a metodika.
+                    a metodika s klíčem řešení.
                   </span>
                 </li>
               </ul>
 
-              <!-- ZDE VLOŽ ODKAZ NA PLATEBNÍ STRÁNKU SIMPLESHOPU NEBO EMBED FORMULÁŘ -->
               <a
                 href="https://form.simpleshop.cz/qG8yq/buy/"
                 target="_blank"
+                rel="noopener"
                 class="btn btn-primary btn-block"
               >
                 💳 Koupit testovací kód na 100 spuštění (29 Kč) ➔
@@ -639,8 +690,9 @@
           <p class="existing-code-note">
             🔑 Už máte zakoupený přístupový kód?
             <a
-              href="https://TVOJE-JMENO.github.io/NAZEV-REPOZITARE-B/"
+              href="https://zuz-stareckova.github.io/vyjmenovana_slova_b_nove/"
               target="_blank"
+              rel="noopener"
             >
               Otevřít rozcestník B a zadat kód ➔
             </a>
@@ -659,7 +711,12 @@
 
     <footer class="footer">
       <div class="container">
-        <p>© 2026 Interaktivní únikové hry • Vyjmenovaná slova po B</p>
+        <p>
+          © 2026 Interaktivní únikové hry • Vyjmenovaná slova po B •
+          <a href="obchodni-podminky.html" style="color: #fbbf24"
+            >Obchodní podmínky a ochrana osobních údajů</a
+          >
+        </p>
       </div>
     </footer>
 
