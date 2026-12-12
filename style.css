@@ -665,3 +665,33 @@ body {
     display: none;
   }
 }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+.logo-highlight {
+  color: #fbbf24; /* Zlatá barva pro Edu */
+}
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.mini-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+/* ... a další standardní styly, které už ve style.css máš */
