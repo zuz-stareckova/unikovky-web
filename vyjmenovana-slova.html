@@ -83,14 +83,6 @@
         );
         pointer-events: none;
       }
-      .preview-l {
-        background: radial-gradient(
-          circle at 30% 20%,
-          #f59e0b 0%,
-          #78350f 60%,
-          #0f172a 100%
-        );
-      }
       .preview-m {
         background: radial-gradient(
           circle at 30% 20%,
@@ -135,9 +127,15 @@
     <nav class="top-nav">
       <div class="container nav-inner">
         <a href="index.html" class="logo">
-  <img src="logo-mindy-edu-small.png" alt="Logo Mindy Edu" class="logo-img" />
-  <span class="logo-text">Mindy <span class="logo-highlight">Edu</span></span>
-</a>
+          <img
+            src="logo-mindy-edu-small.png"
+            alt="Logo Mindy Edu"
+            class="logo-img"
+          />
+          <span class="logo-text"
+            >Mindy <span class="logo-highlight">Edu</span></span
+          >
+        </a>
         <div class="nav-links">
           <a href="index.html">Domů</a>
           <a href="cesky-jazyk.html">Český jazyk</a>
@@ -170,7 +168,7 @@
       <section class="section">
         <div class="container">
           <div class="games-grid">
-            <!-- KARTA B -> OTEVŘE NOVOU STRÁNKU vyjmenovana-slova-b.html -->
+            <!-- KARTA B -> OTEVŘE STRÁNKU vyjmenovana-slova-b.html -->
             <article class="package-card featured">
               <div class="card-map-preview">
                 <img
@@ -207,32 +205,39 @@
               </div>
             </article>
 
-            <!-- KARTA L (PŘIPRAVUJEME) -->
-            <article class="package-card coming-soon">
-              <div class="card-preview preview-l">
-                <div class="preview-scene">
-                  <span class="scene-emoji main-emoji">⚙️</span>
-                  <span class="scene-emoji float-1">🌾</span>
-                  <span class="scene-emoji float-2">🗝️</span>
-                </div>
-                <span class="status-pill status-soon">Připravujeme</span>
+            <!-- KARTA L -> OTEVŘE NOVOU STRÁNKU vyjmenovana-slova-l.html -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="unikovka-l-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po L"
+                />
+                <div class="card-map-overlay"></div>
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
               </div>
               <div class="card-body">
                 <div class="card-meta">
-                  3. a 4. třída • Záhada starého mlýna
+                  3. a 4. třída • Tajemství starého vodního mlýna
                 </div>
                 <h3>Vyjmenovaná slova po L</h3>
                 <p>
-                  Dobrodružství ve starém mlýně zaměřené na dvojice mlít/mlýn,
-                  blýskat se/blízko a slova příbuzná.
+                  Dobrodružství ve starém vodním mlýně zaměřené na dvojice
+                  mlít/mlýn, blýskat se/blízko a slova příbuzná.
                 </p>
                 <ul class="package-list">
-                  <li>⏳ Únikovka 3. a 4. třída</li>
-                  <li>⏳ Interaktivní trenažér</li>
-                  <li>⏳ Pracovní list a metodika v PDF</li>
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
                 </ul>
                 <div class="package-actions">
-                  <div class="subject-cta disabled">Brzy doplním</div>
+                  <a
+                    href="vyjmenovana-slova-l.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
                 </div>
               </div>
             </article>
@@ -288,7 +293,7 @@
                   <li>⏳ Pracovní list a metodika v PDF</li>
                 </ul>
                 <div class="package-actions">
-                  <div class="subject-cta disabled">Brzy doplníme</div>
+                  <div class="subject-cta disabled">Brzy doplním</div>
                 </div>
               </div>
             </article>
@@ -297,11 +302,15 @@
       </section>
     </main>
 
-      <footer class="footer">
-  <div class="container">
-    <p>© 2026 Interaktivní únikové hry • <a href="obchodni-podminky.html" style="color: #fbbf24;">Obchodní podmínky a ochrana osobních údajů</a></p>
-  </div>
-</footer>
+    <footer class="footer">
+      <div class="container">
+        <p>
+          © 2026 Interaktivní únikové hry •
+          <a href="obchodni-podminky.html" style="color: #fbbf24"
+            >Obchodní podmínky a ochrana osobních údajů</a
+          >
+        </p>
+      </div>
     </footer>
   </body>
 </html>
