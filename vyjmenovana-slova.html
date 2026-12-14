@@ -3,31 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vyjmenovaná slova – Přehled her a balíčků</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <title>Vyjmenovaná slova – Přehled her a balíčků | Zuzka S</title>
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/png" href="logo-mindy-edu-small.png" />
+    <link rel="icon" type="image/png" href="logo-zuzka-s.png" />
     <style>
       .breadcrumbs {
-        display: flex;
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
+        flex-wrap: wrap;
         gap: 8px;
         font-size: 0.9rem;
-        color: var(--text-muted);
+        color: var(--ink-muted);
+        background: var(--surface-card);
+        border: 2px solid var(--ink);
+        padding: 5px 14px;
+        border-radius: 50px;
         margin-bottom: 16px;
+        box-shadow: 2px 2px 0px var(--ink);
       }
       .breadcrumbs a {
-        color: var(--gold);
+        color: var(--orange-dark);
         text-decoration: none;
-        font-weight: 600;
+        font-weight: 700;
       }
       .hero-compact {
-        padding: 54px 0 48px;
+        padding: 46px 0 42px;
+      }
+      .hero-header-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
       }
       .games-grid {
         display: grid;
@@ -35,75 +41,52 @@
         gap: 28px;
       }
       .package-card {
-        background: var(--bg-card);
-        border-radius: 24px;
+        background: var(--surface-card);
+        border-radius: 22px;
         overflow: hidden;
-        border: 1px solid var(--border-subtle);
+        border: 2.5px solid var(--ink);
         display: flex;
         flex-direction: column;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        box-shadow: 5px 5px 0px var(--ink);
         transition:
-          transform 0.25s ease,
-          border-color 0.25s ease;
-      }
-      .package-card.featured {
-        border: 2px solid rgba(251, 191, 36, 0.55);
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
       }
       .package-card.featured:hover {
-        transform: translateY(-5px);
-        border-color: var(--gold);
+        transform: translate(-3px, -3px);
+        box-shadow: 8px 8px 0px var(--ink);
       }
       .package-card.coming-soon {
-        opacity: 0.8;
+        opacity: 0.86;
       }
       .card-map-preview {
         height: 195px;
         position: relative;
         overflow: hidden;
-        border-bottom: 1px solid var(--border-subtle);
-        background: #0f172a;
+        border-bottom: 2.5px solid var(--ink);
+        background: var(--bg-alt);
       }
       .card-map-preview img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.4s ease;
+        transition: transform 0.35s ease;
       }
       .package-card.featured:hover .card-map-preview img {
-        transform: scale(1.06);
-      }
-      .card-map-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgba(15, 23, 42, 0.15) 0%,
-          rgba(15, 23, 42, 0.65) 100%
-        );
-        pointer-events: none;
+        transform: scale(1.04);
       }
       .preview-m {
-        background: radial-gradient(
-          circle at 30% 20%,
-          #10b981 0%,
-          #064e3b 60%,
-          #0f172a 100%
-        );
+        background: var(--sage-soft);
       }
       .preview-p {
-        background: radial-gradient(
-          circle at 30% 20%,
-          #6366f1 0%,
-          #312e81 60%,
-          #0f172a 100%
-        );
+        background: var(--orange-soft);
       }
       .package-list {
         list-style: none;
         margin-bottom: 20px;
-        font-size: 0.92rem;
-        color: #e2e8f0;
+        font-size: 0.94rem;
+        color: var(--ink);
       }
       .package-list li {
         margin-bottom: 7px;
@@ -117,7 +100,7 @@
       .btn-block {
         width: 100%;
         text-align: center;
-        padding: 14px 18px;
+        padding: 13px 18px;
         font-size: 0.96rem;
       }
     </style>
@@ -127,14 +110,8 @@
     <nav class="top-nav">
       <div class="container nav-inner">
         <a href="index.html" class="logo">
-          <img
-            src="logo-mindy-edu-small.png"
-            alt="Logo Mindy Edu"
-            class="logo-img"
-          />
-          <span class="logo-text"
-            >Mindy <span class="logo-highlight">Edu</span></span
-          >
+          <img src="logo-zuzka-s.png" alt="Logo Zuzka S" class="logo-img" />
+          <span class="logo-text">Zuzka S</span>
         </a>
         <div class="nav-links">
           <a href="index.html">Domů</a>
@@ -146,8 +123,7 @@
 
     <!-- HLAVIČKA TÉMATU -->
     <header class="hero hero-compact">
-      <div class="hero-glow"></div>
-      <div class="container hero-content">
+      <div class="container hero-content hero-header-stack">
         <div class="breadcrumbs">
           <a href="index.html">Domů</a> <span>/</span>
           <a href="cesky-jazyk.html">Český jazyk</a> <span>/</span>
@@ -175,7 +151,6 @@
                   src="unikovka-b-1.jpg"
                   alt="Mapa únikové hry Vyjmenovaná slova po B"
                 />
-                <div class="card-map-overlay"></div>
                 <span class="status-pill status-ready"
                   >● Kompletní balíček</span
                 >
@@ -205,14 +180,13 @@
               </div>
             </article>
 
-            <!-- KARTA L -> OTEVŘE NOVOU STRÁNKU vyjmenovana-slova-l.html -->
+            <!-- KARTA L -> OTEVŘE STRÁNKU vyjmenovana-slova-l.html -->
             <article class="package-card featured">
               <div class="card-map-preview">
                 <img
                   src="unikovka-l-1.jpg"
                   alt="Mapa únikové hry Vyjmenovaná slova po L"
                 />
-                <div class="card-map-overlay"></div>
                 <span class="status-pill status-ready"
                   >● Kompletní balíček</span
                 >
@@ -305,8 +279,8 @@
     <footer class="footer">
       <div class="container">
         <p>
-          © 2026 Interaktivní únikové hry •
-          <a href="obchodni-podminky.html" style="color: #fbbf24"
+          © 2026 Zuzka S • Interaktivní únikové hry •
+          <a href="obchodni-podminky.html"
             >Obchodní podmínky a ochrana osobních údajů</a
           >
         </p>
