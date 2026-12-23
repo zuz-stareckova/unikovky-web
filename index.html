@@ -3,49 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Český jazyk – Témata únikových her | Zuzka S</title>
-    <link rel="stylesheet" href="../style.css" />
+    <title>
+      Zuzka S – Interaktivní únikové hry a vzdělávací miniaplikace pro děti
+    </title>
+    <link rel="stylesheet" href="style.css" />
     <link rel="icon" type="image/png" href="images/logo-zuzka-s.png" />
-
-    <style>
-      .breadcrumbs {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
-        font-size: 0.9rem;
-        color: var(--ink-muted);
-        background: var(--surface-card);
-        border: 2px solid var(--ink);
-        padding: 5px 14px;
-        border-radius: 50px;
-        margin-bottom: 16px;
-        box-shadow: 2px 2px 0px var(--ink);
-      }
-      .breadcrumbs a {
-        color: var(--orange-dark);
-        text-decoration: none;
-        font-weight: 700;
-      }
-      .breadcrumbs a:hover {
-        text-decoration: underline;
-      }
-      .hero-compact {
-        padding: 46px 0 42px;
-      }
-      .hero-header-stack {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-    </style>
   </head>
   <body>
     <!-- HORNÍ NAVIGACE -->
     <nav class="top-nav">
       <div class="container nav-inner">
-        <a href="../index.html" class="logo">
+        <a href="index.html" class="logo">
           <img
             src="images/logo-zuzka-s.png"
             alt="Logo Zuzka S"
@@ -54,54 +22,65 @@
           <span class="logo-text">Zuzka S</span>
         </a>
         <div class="nav-links">
-          <a href="../index.html">← Zpět na předměty</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova.html"
-            >Vyjmenovaná slova</a
-          >
-          <a href="vyjmenovana-slova/vyjmenovana-slova-b.html">B</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova-l.html">L</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova-m.html">M</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova-p.html">P</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova-s.html">S</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova-v.html">V</a>
-          <a href="vyjmenovana-slova/vyjmenovana-slova-z.html">Z</a>
+          <a href="#hry">Únikové hry</a>
+          <a href="#miniaplikace">Miniaplikace & Trenažéry</a>
+          <a href="#pro-koho">Pro koho to je</a>
+          <a href="#jak-to-funguje">Jak to funguje</a>
         </div>
       </div>
     </nav>
 
-    <!-- HLAVIČKA PŘEDMĚTU -->
-    <header class="hero hero-compact">
-      <div class="container hero-content hero-header-stack">
-        <div class="breadcrumbs">
-          <a href="../index.html">Domů</a> <span>/</span>
-          <strong>Český jazyk</strong>
+    <!-- HLAVNÍ HERO SEKCE ROZCESTNÍKU -->
+    <header class="hero">
+      <div class="container hero-content">
+        <div class="hero-logo-wrap">
+          <img
+            src="images/logo-zuzka-s.png"
+            alt="Kruhové logo Zuzka S"
+            class="hero-circle-logo"
+          />
         </div>
-        <span class="badge"
-          >📚 1. stupeň ZŠ • Pravopis a čtení s porozuměním</span
-        >
-        <h1>Český jazyk – výběr tématu</h1>
+
+        <div>
+          <span class="badge">💡 Škola hrou pro 1. stupeň ZŠ</span>
+        </div>
+
+        <h1>Učení, které děti baví a nepustí</h1>
         <p class="subtitle">
-          Zvolte jazykový jev, který chcete s dětmi procvičit. Hry jsou
-          rozdělené podle ročníků a doplněné o interaktivní trenažér i pracovní
-          listy k tisku.
+          Dobrodružné online únikové hry pro celé třídy a rychlé interaktivní
+          miniaplikace na domácí procvičování. Bez instalace, na počítači,
+          tabletu i interaktivní tabuli.
         </p>
+        <div class="hero-actions">
+          <a href="#hry" class="btn btn-primary">🎮 Prozkoumat únikovky</a>
+          <a href="#miniaplikace" class="btn btn-secondary"
+            >⚡ Vyzkoušet miniaplikace</a
+          >
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="section">
+      <!-- SEKCE 1: PŘEDMĚTY & ÚNIKOVÉ HRY -->
+      <section id="hry" class="section">
         <div class="container">
+          <div class="section-header">
+            <span class="section-tag">🏰 DOBRODRUŽNÉ ÚNIKOVKY (20–45 min)</span>
+            <h2 class="section-title">Velké tematické únikové hry</h2>
+            <p class="section-desc">
+              Příběhové hry rozdělené do 5–6 komnat, ideální pro skupinovou
+              práci ve třídě, projektové dny i napínavé rodinné odpoledne.
+            </p>
+          </div>
+
           <div class="subjects-grid">
-            <!-- TÉMA 1: VYJMENOVANÁ SLOVA (AKTIVNÍ - B, L, M, P, S, V a Z) -->
-            <a
-              href="vyjmenovana-slova/vyjmenovana-slova.html"
-              class="subject-card active-subject"
-            >
+            <!-- ČESKÝ JAZYK -->
+            <a href="cesky-jazyk.html" class="subject-card active-subject">
               <div class="card-preview preview-cj">
                 <div class="preview-scene">
-                  <span class="scene-emoji main-emoji">💎</span>
-                  <span class="scene-emoji float-1">🏰</span>
-                  <span class="scene-emoji float-2">✍️</span>
+                  <span class="scene-emoji main-emoji">📚</span>
+                  <span class="scene-emoji float-1">💎</span>
+                  <span class="scene-emoji float-2">🏰</span>
                 </div>
                 <span class="status-pill status-ready"
                   >● Balíčky po B, L, M, P, S, V a Z připraveny</span
@@ -109,12 +88,12 @@
               </div>
               <div class="card-body">
                 <div class="card-meta">3. a 4. třída ZŠ • Pravopis i/y</div>
-                <h3>Vyjmenovaná slova</h3>
+                <h3>Český jazyk – Vyjmenovaná slova</h3>
                 <p>
                   Tajemství B-krystalu (po B), Starý vodní mlýn (po L), Kouzelná
-                  mýtina (po M), Pirátská výprava (po P), Dobrodružství po S,
-                  Dobrodružství po V a Dobrodružství po Z pro 3. a 4. třídu,
-                  interaktivní trenažér, pracovní list k tisku i metodika.
+                  mýtina (po M), Pirátská výprava (po P), Dobrodružství po S
+                  (Pohádkové údolí), Dobrodružství po V a Dobrodružství po Z. 5
+                  komnat, šifry, detektivní dopisy, truhly a váha moudrosti.
                 </p>
                 <div class="card-tags">
                   <span>Po B (hotovo)</span>
@@ -126,66 +105,230 @@
                   <span>Po Z (hotovo)</span>
                 </div>
                 <div class="subject-cta">
-                  <span>Vybrat písmeno</span>
+                  <span>Otevřít hry na vyjmenovaná slova</span>
                   <span class="arrow">➔</span>
                 </div>
               </div>
             </a>
 
-            <!-- TÉMA 2: SLOVNÍ DRUHY (BUDE) -->
+            <!-- MATEMATIKA -->
             <div class="subject-card coming-soon">
               <div class="card-preview preview-math">
                 <div class="preview-scene">
-                  <span class="scene-emoji main-emoji">🏷️</span>
-                  <span class="scene-emoji float-1">🧭</span>
-                  <span class="scene-emoji float-2">🗝️</span>
+                  <span class="scene-emoji main-emoji">🔢</span>
+                  <span class="scene-emoji float-1">🗝️</span>
+                  <span class="scene-emoji float-2">🧭</span>
                 </div>
                 <span class="status-pill status-soon">Připravujeme</span>
               </div>
               <div class="card-body">
-                <div class="card-meta">3. – 5. třída ZŠ • Tvarosloví</div>
-                <h3>Slovní druhy</h3>
+                <div class="card-meta">
+                  2. – 5. třída ZŠ • Počítání a logika
+                </div>
+                <h3>Matematické únikové hry</h3>
                 <p>
-                  Určování všech deseti slovních druhů a rozlišování ohebných a
-                  neohebných slov v dobrodružných úkolech.
+                  Dobrodružné počítání s kostkami, logické mřížky, násobilkové
+                  šifry a tajné kódy v pekelných i vesmírných komnatách.
                 </p>
                 <div class="card-tags">
-                  <span>Podstatná jména</span>
-                  <span>Slovesa</span>
-                  <span>10 druhů</span>
+                  <span>Malá násobilka</span>
+                  <span>Římská čísla</span>
+                  <span>Logické šifry</span>
                 </div>
                 <div class="subject-cta disabled">
-                  <span>Chystáme do výuky</span>
+                  <span>Chystáme do nabídky</span>
                 </div>
               </div>
             </div>
 
-            <!-- TÉMA 3: SHODA PODMĚTU S PŘÍSUDKEM (PŘIPRAVUJI) -->
+            <!-- PRVOUKA & PŘÍRODOVĚDA -->
             <div class="subject-card coming-soon">
               <div class="card-preview preview-nature">
                 <div class="preview-scene">
-                  <span class="scene-emoji main-emoji">👑</span>
-                  <span class="scene-emoji float-1">📜</span>
-                  <span class="scene-emoji float-2">🛡️</span>
+                  <span class="scene-emoji main-emoji">🌿</span>
+                  <span class="scene-emoji float-1">🦉</span>
+                  <span class="scene-emoji float-2">🗺️</span>
                 </div>
                 <span class="status-pill status-soon">Připravujeme</span>
               </div>
               <div class="card-body">
-                <div class="card-meta">4. a 5. třída ZŠ • Skladba</div>
-                <h3>Shoda podmětu s přísudkem</h3>
+                <div class="card-meta">1. – 5. třída ZŠ • Příroda a svět</div>
+                <h3>Prvouka & Přírodověda</h3>
                 <p>
-                  Koncovky příčestí minulého (-li / -ly / -la), životnost
-                  podstatných jmen a záludné několikanásobné podměty.
+                  Poznávání lesa, stopování živočichů, lidské tělo, vesmírné
+                  mise a ekologické úkoly pro malé objevitele.
                 </p>
                 <div class="card-tags">
-                  <span>Koncovky -li/-ly</span>
-                  <span>4. třída</span>
-                  <span>5. třída</span>
+                  <span>Lesní tajemství</span>
+                  <span>Vesmír</span>
+                  <span>Lidské tělo</span>
                 </div>
                 <div class="subject-cta disabled">
-                  <span>Bude /span>
+                  <span>Chystáme do nabídky</span>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEKCE 2: MINIAPLIKACE & RYCHLÉ TRENAŽÉRY -->
+      <section id="miniaplikace" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">⚡ RYCHLÉ PROCVIČOVÁNÍ (5–10 min)</span>
+            <h2 class="section-title">Interaktivní miniaplikace a trenažéry</h2>
+            <p class="section-desc">
+              Kratší, svižné procvičovací moduly určené pro rychlé opakování na
+              začátku vyučovací hodiny nebo pro samostatné domácí procvičování.
+            </p>
+          </div>
+
+          <div class="mini-grid">
+            <!-- MINIAPLIKACE 1: TRENAŽÉR PO B -->
+            <div class="mini-card">
+              <div class="mini-icon">🎯</div>
+              <span class="mini-badge">Český jazyk</span>
+              <h3>Pravopisný trenažér po B</h3>
+              <p>
+                Rychlé procvičování i/y ve vyjmenovaných slovech po B s
+                okamžitou zpětnou vazbou a vyhodnocením.
+              </p>
+              <div class="mini-footer">
+                <span class="mini-status">✓ Připraveno v balíčku po B</span>
+                <a
+                  href="vyjmenovana-slova/vyjmenovana-slova-b.html"
+                  class="mini-link"
+                  >Spustit trenažér ➔</a
+                >
+              </div>
+            </div>
+
+            <!-- MINIAPLIKACE 2: KARTIČKY A TRUHLIČKY -->
+            <div class="mini-card">
+              <div class="mini-icon">📦</div>
+              <span class="mini-badge">Český jazyk</span>
+              <h3>Třídění příbuzných slov</h3>
+              <p>
+                Hravé třídění slov do truhliček podle kořenových slov a
+                odhalování chytáků (bílý vs. býlí).
+              </p>
+              <div class="mini-footer">
+                <span class="mini-status">✓ Součást balíčku po B</span>
+                <a
+                  href="vyjmenovana-slova/vyjmenovana-slova-b.html"
+                  class="mini-link"
+                  >Vyzkoušet ➔</a
+                >
+              </div>
+            </div>
+
+            <!-- MINIAPLIKACE 3: MATEMATICKÁ BLESKOVKA -->
+            <div class="mini-card mini-soon">
+              <div class="mini-icon">⏱️</div>
+              <span class="mini-badge badge-math">Matematika</span>
+              <h3>Pětiminutovky – Malá násobilka</h3>
+              <p>
+                Interaktivní bleskovka na rychlost a přesnost v násobení a
+                dělení do 100.
+              </p>
+              <div class="mini-footer">
+                <span class="mini-status-soon">Připravujeme</span>
+                <span class="mini-link-disabled">Již brzy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRO KOHO TO JE -->
+      <section id="pro-koho" class="section">
+        <div class="container">
+          <h2 class="section-title">Pro koho jsou hry od Zuzky S?</h2>
+          <div class="audience-grid">
+            <div class="audience-box">
+              <h3>👩‍🏫 Pro učitele 1. stupně ZŠ</h3>
+              <p>
+                Zpestření klasické výuky, projektové dny nebo zábavné opakování
+                před prověrkou.
+              </p>
+              <ul>
+                <li>
+                  • <strong>Třídní licence (100 spuštění):</strong> Pro celou
+                  třídu na tabletech či v PC učebně
+                </li>
+                <li>
+                  • <strong>Přehled výsledků:</strong> Na konci vidíte čas i
+                  konkrétní chyby každého žáka
+                </li>
+                <li>
+                  • <strong>Metodické materiály:</strong> Pracovní a záznamové
+                  listy k tisku v ceně
+                </li>
+                <li>
+                  • <strong>Faktura pro školu:</strong> Možnost platby bankovním
+                  převodem na fakturu
+                </li>
+              </ul>
+            </div>
+
+            <div class="audience-box">
+              <h3>🏡 Pro rodiče na domácí učení</h3>
+              <p>
+                Chytrá zábava místo nudných doplňovaček v sešitu, kterou si děti
+                projdou s nadšením.
+              </p>
+              <ul>
+                <li>
+                  • <strong>Domácí i třídní kód:</strong> Pro opakované projití
+                  hry a trenažéru
+                </li>
+                <li>
+                  • <strong>Okamžité vysvětlení:</strong> Hra hned vysvětlí,
+                  proč se píše tvrdé či měkké i
+                </li>
+                <li>
+                  • <strong>Jednoduché spuštění:</strong> Žádné instalace ani
+                  účty, stačí tablet, mobil či PC
+                </li>
+                <li>
+                  • <strong>Nízká cena:</strong> Přístup na procvičování již od
+                  29 Kč
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- JAK TO FUNGUJE -->
+      <section id="jak-to-funguje" class="section section-alt">
+        <div class="container">
+          <h2 class="section-title">Jak to celé funguje?</h2>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">1</span>
+              <h4>Vyberte téma</h4>
+              <p>
+                Zvolte si téma a prohlédněte si ukázky obrazovek, pracovního
+                listu i metodiky.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">2</span>
+              <h4>Zakupte přístupový kód</h4>
+              <p>
+                Přes rychlou platbu nebo bankovní převod získáte kód na 100
+                spuštění hry.
+              </p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">3</span>
+              <h4>Zadejte kód a hrajte</h4>
+              <p>
+                Děti zadají kód na začátku hry a okamžitě hrají. Každé spuštění
+                odečte 1 kredit.
+              </p>
             </div>
           </div>
         </div>
@@ -194,9 +337,9 @@
 
     <footer class="footer">
       <div class="container">
-        <p>
-          © 2026 Zuzka S • Interaktivní únikové hry • Český jazyk •
-          <a href="../obchodni-podminky.html"
+        <p>© 2026 Zuzka S • Interaktivní únikové hry a miniaplikace pro děti</p>
+        <p style="margin-top: 8px; font-size: 0.85rem">
+          <a href="obchodni-podminky.html" style="text-decoration: none"
             >Obchodní podmínky a ochrana osobních údajů</a
           >
         </p>
