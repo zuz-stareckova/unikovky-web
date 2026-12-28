@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vyjmenovaná slova – Přehled her a balíčků | Zuzka S</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="icon" type="image/png" href="../images/logo-zuzka-s.png" />
+    <style>
+      .breadcrumbs {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        background: var(--surface-card);
+        border: 2px solid var(--ink);
+        padding: 5px 14px;
+        border-radius: 50px;
+        margin-bottom: 16px;
+        box-shadow: 2px 2px 0px var(--ink);
+      }
+      .breadcrumbs a {
+        color: var(--orange-dark);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .hero-compact {
+        padding: 46px 0 42px;
+      }
+      .hero-header-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 28px;
+      }
+      .package-card {
+        background: var(--surface-card);
+        border-radius: 22px;
+        overflow: hidden;
+        border: 2.5px solid var(--ink);
+        display: flex;
+        flex-direction: column;
+        box-shadow: 5px 5px 0px var(--ink);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .package-card.featured:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 8px 8px 0px var(--ink);
+      }
+      .package-card.coming-soon {
+        opacity: 0.86;
+      }
+      .card-map-preview {
+        height: 195px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 2.5px solid var(--ink);
+        background: var(--bg-alt);
+      }
+      .card-map-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+      }
+      .package-card.featured:hover .card-map-preview img {
+        transform: scale(1.04);
+      }
+      .package-list {
+        list-style: none;
+        margin-bottom: 20px;
+        font-size: 0.94rem;
+        color: var(--ink);
+      }
+      .package-list li {
+        margin-bottom: 7px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .package-actions {
+        margin-top: auto;
+      }
+      .btn-block {
+        width: 100%;
+        text-align: center;
+        padding: 13px 18px;
+        font-size: 0.96rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HORNÍ NAVIGACE -->
+    <nav class="top-nav">
+      <div class="container nav-inner">
+        <a href="../index.html" class="logo">
+          <img
+            src="../images/logo-zuzka-s.png"
+            alt="Logo Zuzka S"
+            class="logo-img"
+          />
+          <span class="logo-text">Zuzka S</span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html">Domů</a>
+          <a href="../cesky-jazyk.html">Český jazyk</a>
+          <a href="vyjmenovana-slova.html">Vyjmenovaná slova</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HLAVIČKA TÉMATU -->
+    <header class="hero hero-compact">
+      <div class="container hero-content hero-header-stack">
+        <div class="breadcrumbs">
+          <a href="../index.html">Domů</a> <span>/</span>
+          <a href="../cesky-jazyk.html">Český jazyk</a> <span>/</span>
+          <strong>Vyjmenovaná slova</strong>
+        </div>
+        <span class="badge"
+          >✍️ 3. a 4. třída ZŠ • Interaktivní hry + PDF materiály</span
+        >
+        <h1>Vyjmenovaná slova hrou</h1>
+        <p class="subtitle">
+          Vyberte písmeno. U každého balíčku najdete ukázky obrazovek ze hry,
+          pracovní list, metodiku i výběr licence.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="games-grid">
+            <!-- KARTA B -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-b-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po B"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  3. a 4. třída • Tajemství B-krystalu
+                </div>
+                <h3>Vyjmenovaná slova po B</h3>
+                <p>
+                  Dobrodružná výprava za B-krystalem pro 3. i 4. třídu, rychlý
+                  trenažér a PDF materiály k tisku.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-b.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA L -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-l-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po L"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  3. a 4. třída • Tajemství starého vodního mlýna
+                </div>
+                <h3>Vyjmenovaná slova po L</h3>
+                <p>
+                  Dobrodružství ve starém vodním mlýně zaměřené na dvojice
+                  mlít/mlýn, blýskat se/blízko a slova příbuzná.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-l.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA M -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-m-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po M"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">3. a 4. třída • Kouzelná mýtina</div>
+                <h3>Vyjmenovaná slova po M</h3>
+                <p>
+                  Hledání ztraceného lektvaru s procvičením dvojic mýt/mít,
+                  my/mi, mýlit se a odvozených slov.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-m.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA P -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-p-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po P"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">3. a 4. třída • Pirátská výprava</div>
+                <h3>Vyjmenovaná slova po P</h3>
+                <p>
+                  Plavba po stopách pokladu s procvičením slov pýcha, pytel,
+                  netopýr, slepýš a zrádných předpon.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-p.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA S -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-s-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po S"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">3. a 4. třída • Dobrodružství po S</div>
+                <h3>Vyjmenovaná slova po S</h3>
+                <p>
+                  Napínavá úniková hra zaměřená na procvičení slov sytý, sýr,
+                  syrový, sýkora, sova i záludných dvojic.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-s.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA V -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-v-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po V"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">3. a 4. třída • Dobrodružství po V</div>
+                <h3>Vyjmenovaná slova po V</h3>
+                <p>
+                  Zábavná úniková hra zaměřená na vyjmenovaná slova vy, vysoký,
+                  výt, výskat, zvykat i předponu vy-/vý-.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-v.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- KARTA Z -->
+            <article class="package-card featured">
+              <div class="card-map-preview">
+                <img
+                  src="../images/unikovka-z-1.jpg"
+                  alt="Mapa únikové hry Vyjmenovaná slova po Z"
+                />
+                <span class="status-pill status-ready"
+                  >● Kompletní balíček</span
+                >
+              </div>
+              <div class="card-body">
+                <div class="card-meta">3. a 4. třída • Dobrodružství po Z</div>
+                <h3>Vyjmenovaná slova po Z</h3>
+                <p>
+                  Napínavá výprava na procvičení vyjmenovaných slov brzy, jazyk,
+                  nazývat se, Ruzyně a slov příbuzných.
+                </p>
+                <ul class="package-list">
+                  <li>✔ Únikovka 3. třída + rozšířená 4. třída</li>
+                  <li>✔ Interaktivní trenažér</li>
+                  <li>✔ Pracovní list a metodika v PDF</li>
+                </ul>
+                <div class="package-actions">
+                  <a
+                    href="vyjmenovana-slova-z.html"
+                    class="btn btn-primary btn-block"
+                  >
+                    🔍 Ukázky ze hry a koupit přístup ➔
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          © 2026 Zuzka S • Interaktivní únikové hry •
+          <a href="../obchodni-podminky.html"
+            >Obchodní podmínky a ochrana osobních údajů</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
